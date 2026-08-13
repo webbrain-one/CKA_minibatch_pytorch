@@ -24,6 +24,8 @@ def linear_hsic(k: Tensor, l: Tensor, unbiased: bool = True) -> Tensor:
     assert k.shape[0] == l.shape[0], 'Input must have the same size'
     m = k.shape[0]
     if unbiased:
+        k = k.clone()
+        l = l.clone()
         k.fill_diagonal_(0)
         l.fill_diagonal_(0)
         kl = torch.matmul(k, l)
